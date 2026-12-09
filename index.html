@@ -93,6 +93,11 @@
   body.cat .defil { flex-wrap: wrap; overflow: visible; }
   body.cat .mini { flex: 0 0 calc(50% - 6px); }
   body.cat .box { display: none; }
+  #reseaux h3 { text-align: center; }
+  .rs { display: flex; gap: 14px; justify-content: center; }
+  .rs a { width: 56px; height: 56px; border-radius: 50%; background: #2f2fc8; display: flex; align-items: center; justify-content: center; transition: transform .15s; }
+  .rs a:active { transform: scale(.92); }
+  .rs svg { width: 28px; height: 28px; stroke: white; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   /* Version ordinateur */
   @media (min-width: 900px) {
@@ -225,7 +230,7 @@
 </div>
 
 <script>
-// ===== RÉGLAGES À COMPLÉTER =====script>
+// ===== RÉGLAGES À COMPLÉTER =====
 const CONFIG = {
   delai: "Délai de livraison : 24 h.",
   frais: "Frais de livraison : confirmés sur WhatsApp selon ta commune.",
@@ -235,7 +240,6 @@ const CONFIG = {
   facebook: "",
   stats: ""
 };
-
 // ================================
 
 const PRIX_MAILLOT = 20, PRIX_PERSO = 25, PRIX_CRAMPONS = 65, PRIX_GANTS = 40;
@@ -286,13 +290,20 @@ if (CONFIG.stats) {
   document.head.appendChild(s);
 }
 
-// Infos pratiques et réseaux
+// Infos pratiques
 document.getElementById('infos').innerHTML =
-  '<h3>Infos pratiques</h3><p>🚚 ' + CONFIG.delai + '</p><p>💵 ' + CONFIG.frais + '</p><p>🔁 ' + CONFIG.retour + '</p><a class="btn" href="https://wa.me/243824814041"> Poser une question sur WhatsApp</a>';
-const RS = [['instagram', '📸 Instagram'], ['tiktok', '🎵 TikTok'], ['facebook', '👍 Facebook']].filter(r => CONFIG[r[0]]);
+  '<h3>Infos pratiques</h3><p>🚚 ' + CONFIG.delai + '</p><p>💵 ' + CONFIG.frais + '</p><p>🔁 ' + CONFIG.retour + '</p><a class="btn" href="https://wa.me/243824814041">Poser une question sur WhatsApp</a>';
+
+// Réseaux sociaux (ronds avec icône)
+const ICONES = {
+  instagram: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg>',
+  tiktok: '<svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.2 4.2 5 4.5"/></svg>',
+  facebook: '<svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>'
+};
+const RS = ['instagram', 'tiktok', 'facebook'].filter(r => CONFIG[r]);
 const bxRs = document.getElementById('reseaux');
 if (RS.length) {
-  bxRs.innerHTML = '<h3>Suivez-nous</h3>' + RS.map(r => '<a class="btn" target="_blank" rel="noopener" href="' + CONFIG[r[0]] + '">' + r[1] + '</a>').join('');
+  bxRs.innerHTML = '<h3>Suivez-nous</h3><div class="rs">' + RS.map(r => '<a target="_blank" rel="noopener" aria-label="' + r + '" href="' + CONFIG[r] + '">' + ICONES[r] + '</a>').join('') + '</div>';
 } else { bxRs.style.display = 'none'; }
 
 // Bannière
